@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Colors from '../../constants/colors';
+import { links } from '../../constants/cak3d';
 import ShowcaseExplorer from '../applications/ShowcaseExplorer';
 import Doom from '../applications/Doom';
 import OregonTrail from '../applications/OregonTrail';
@@ -38,6 +39,7 @@ const APPLICATIONS: {
         shortcutIcon: IconName;
         component: React.FC<ExtendedWindowAppProps<any>>;
         hidden?: boolean; // opened by something else, no desktop shortcut
+        startUrl?: string; // for Browser shortcuts that open straight to a site
     };
 } = {
     // computer: {
@@ -51,6 +53,13 @@ const APPLICATIONS: {
         name: 'My Showcase',
         shortcutIcon: 'showcaseIcon',
         component: ShowcaseExplorer,
+    },
+    site: {
+        key: 'site',
+        name: 'real-cak3d.github.io',
+        shortcutIcon: 'browserIcon',
+        component: Browser,
+        startUrl: links.site,
     },
     terminal: {
         key: 'terminal',
@@ -152,12 +161,14 @@ const Desktop: React.FC<DesktopProps> = (props) => {
                 shortcutName: app.name,
                 icon: app.shortcutIcon,
                 onOpen: () => {
+                    const Comp = app.component as React.FC<any>;
                     addWindow(
                         app.key,
-                        <app.component
+                        <Comp
                             onInteract={() => onWindowInteract(app.key)}
                             onMinimize={() => minimizeWindow(app.key)}
                             onClose={() => removeWindow(app.key)}
+                            startUrl={app.startUrl}
                             key={app.key}
                         />
                     );
