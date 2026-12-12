@@ -16,14 +16,14 @@ import Terminal from '../applications/Terminal';
 import Browser, { LoadedItem } from '../applications/Browser';
 import Newspapers from '../applications/Newspapers';
 import Spotify from '../applications/Spotify';
-import { GITHUB } from '../../constants/cak3d';
+import { hubPage } from '../../constants/cak3d';
 
 const SPAC3_GH0ST: LoadedItem = {
     name: 'Spac3-Gh0st',
-    description: 'Spac3-Gh0st: improved/portable rewrite of Hack-Safe',
-    language: 'JavaScript',
+    description: 'A windowed Pi hacker-companion with a Pwnagotchi-style face: passive Wi-Fi/BT/LAN awareness and a 10-theme glass dashboard for your own lab.',
+    language: 'Raspberry Pi, Web',
     url: 'http://hack-safe.tailac984b.ts.net:8765/',
-    repo: `${GITHUB}/Hack-Safe-v2`,
+    repo: hubPage('Spac3-Gh0st'),
 };
 const Spac3Gh0st: React.FC<WindowAppProps> = (props) => <Browser {...props} item={SPAC3_GH0ST} via="desk" />;
 const TinyTruck: React.FC<WindowAppProps> = (props) => <Browser {...props} startUrl="https://cak3d-truck.vercel.app" />;

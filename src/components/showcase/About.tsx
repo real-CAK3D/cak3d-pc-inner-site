@@ -37,6 +37,10 @@ const About: React.FC<AboutProps> = (props) => {
                     . The full site lives at{' '}
                     <a rel="noreferrer" target="_blank" href={links.site}>
                         real-cak3d.github.io
+                    </a>{' '}
+                    and every build (apps, firmware, 3D worlds) is on{' '}
+                    <a rel="noreferrer" target="_blank" href={links.hub}>
+                        CAK3D_Creations
                     </a>
                     .
                 </p>
@@ -86,7 +90,9 @@ const About: React.FC<AboutProps> = (props) => {
                             <b>Tech Toys:</b> a GMK Tec M7 NUCbox that's awesome
                             for DayZ edits, small but mighty. Itching to dive
                             into Raspberry Pi, the FlipperZero and Blender for
-                            new creations.
+                            new creations. These days the bench also has a
+                            LilyGo T-Embed CC1101, ESP32 boards and a Cheap
+                            Yellow Display running my own firmware.
                         </p>
                     </li>
                     <li>
