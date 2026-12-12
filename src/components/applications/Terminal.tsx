@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Window from '../os/Window';
-import { apps, experience, featured, links, NEWSSTAND_URL, papers, sites } from '../../constants/cak3d';
+import { apps, experience, featured, hubPage, links, NEWSSTAND_URL, papers, sites, skills, socials } from '../../constants/cak3d';
 
 export interface TerminalProps extends WindowAppProps {}
 
@@ -31,7 +31,18 @@ const DIRS: { [dir: string]: Entry[] } = {
                 '- I FIX CAR FOR MONIES ! !',
                 '',
                 `site: ${links.site}`,
-                `github: ${links.github}`,
+                `builds: ${links.hub}`,
+                ...socials.map((s) => `${s.name.toLowerCase()}: ${s.url}`),
+            ],
+        },
+        {
+            name: 'skills.txt',
+            body: [
+                `Languages ..... ${skills.languages.join(', ')}`,
+                `Tools ......... ${skills.tools.join(', ')}`,
+                `Platforms ..... ${skills.platforms.join(', ')}`,
+                `Services ...... ${skills.services.join(', ')}`,
+                `Hardware ...... ${skills.hardware.join(', ')}`,
             ],
         },
         {
@@ -40,8 +51,8 @@ const DIRS: { [dir: string]: Entry[] } = {
                 'Gaming ........ DayZ, GTA V, Session Skate Sim, Ghost of Tsushima',
                 'Music ......... Boss RC-505 loops, lo-fi to trap to in your face DnB',
                 'Outdoor ....... Appalachian Trail, skiing, snowboarding, skating, cookouts',
-                'Creative ...... projection mapping, graffiti, CAD, GIMP',
-                'Tech toys ..... GMK Tec M7 NUCbox, Raspberry Pi, FlipperZero, Blender',
+                'Creative ...... projection mapping, graffiti, CAD, GIMP, Blender',
+                'Tech toys ..... GMK Tec M7 NUCbox, Raspberry Pi, FlipperZero, LilyGo T-Embed CC1101, ESP32 boards, CYD',
             ],
         },
         { name: 'experience.txt', body: experience.map((e) => `${e.icon} ${e.title.padEnd(22, '.')} ${e.years}`) },
@@ -50,7 +61,7 @@ const DIRS: { [dir: string]: Entry[] } = {
             body: ['1/8 Front Page Purple', '1/8 Big Fix OG', '2 pre-rolls (Double Wide papers)', '1 grinder, sticky', 'snacks: LOW'],
         },
     ],
-    apps: [...featured, ...apps].map((a) => ({ name: `${slug(a.name)}.exe`, url: a.url, repo: a.repo, body: [a.name, a.description || '', a.language || ''] })),
+    apps: [...featured, ...apps].map((a) => ({ name: `${slug(a.name)}.exe`, url: a.url, repo: a.hub, body: [a.name + (a.wip ? ' (WIP)' : ''), a.description || '', a.platforms || '', a.url || a.hub || ''] })),
     sites: sites.map((s) => ({ name: `${slug(s.name)}.url`, url: s.url, repo: s.repo, body: [s.name, s.url, s.note || ''] })),
     papers: papers.map((p) => ({ name: `${p.id}.txt`, url: `${NEWSSTAND_URL}/${p.id}/`, repo: p.repo, body: [p.name, `${p.when} · by ${p.by}`, `"${p.motto}"`] })),
 };
@@ -146,7 +157,7 @@ const Terminal: React.FC<TerminalProps> = (props) => {
                     { text: 'Things you can type:', color: colors.dim },
                     '  ls [dir]          list files (try: ls apps, ls sites, ls papers)',
                     '  cd <dir>          move around (~, apps, sites, papers)',
-                    '  cat <file>        read a file (about.txt, hobbies.txt, stash.txt...)',
+                    '  cat <file>        read a file (about.txt, skills.txt, hobbies.txt...)',
                     '  open <name>       open an app, site or paper in a new tab',
                     '  browse <name|url> open it in the CAK3D Explorer on this PC',
                     '  apps | sites | papers   quick lists',
@@ -166,7 +177,7 @@ const Terminal: React.FC<TerminalProps> = (props) => {
             case 'pwd':
                 return print(cwd === '~' ? '/home/cak3d' : `/home/cak3d/${cwd}`);
             case 'whoami':
-                return print('cak3d  (꧁ᙅᗣҜӠᙃ꧂) · coder · grower · mechanic');
+                return print('cak3d  (꧁ᙅᗣҜӠᙃ꧂) · CAK3D_Creations · coder · grower · mechanic');
             case 'date':
                 return print(new Date().toString());
             case 'echo':
@@ -194,7 +205,7 @@ const Terminal: React.FC<TerminalProps> = (props) => {
             case 'about':
                 return print(...(DIRS['~'][0].body as string[]));
             case 'apps':
-                return print(...[...featured, ...apps].map((a) => `  ${a.name.padEnd(26)} ${a.language || ''}`));
+                return print(...[...featured, ...apps].map((a) => `  ${a.name.padEnd(26)} ${a.platforms || ''}`));
             case 'sites':
                 return print(...sites.map((s) => `  ${s.name.padEnd(24)} ${s.url}`));
             case 'papers':
@@ -269,8 +280,8 @@ const Terminal: React.FC<TerminalProps> = (props) => {
                 );
             case 'ghost':
                 return print(
-                    'Spac3-Gh0st: improved/portable rewrite of Hack-Safe',
-                    'repo: https://github.com/real-CAK3D/Hack-Safe-v2',
+                    'Spac3-Gh0st: a windowed Pi hacker-companion with a Pwnagotchi-style face',
+                    `page: ${hubPage('Spac3-Gh0st')}`,
                     "type 'browse spac3' to boot it up"
                 );
             case 'theme':

@@ -1,6 +1,6 @@
 import React from 'react';
 import ghIcon from '../../assets/pictures/contact-gh.png';
-import { links } from '../../constants/cak3d';
+import { links, socials } from '../../constants/cak3d';
 
 export interface ContactProps {}
 
@@ -29,22 +29,24 @@ const Contact: React.FC<ContactProps> = (props) => {
                     together, CAK3D-style.
                 </p>
                 <br />
-                <p>
-                    <b>Discord: </b>
-                    <a rel="noreferrer" target="_blank" href={links.discord}>
-                        join the server
-                    </a>
-                </p>
-                <p>
-                    <b>GitHub: </b>
-                    <a rel="noreferrer" target="_blank" href={links.github}>
-                        real-CAK3D
-                    </a>
-                </p>
+                {socials.map((s) => (
+                    <p key={s.name}>
+                        <b>{s.name}: </b>
+                        <a rel="noreferrer" target="_blank" href={s.url}>
+                            {s.url.replace(/^https?:\/\/(www\.)?/, '')}
+                        </a>
+                    </p>
+                ))}
                 <p>
                     <b>Website: </b>
                     <a rel="noreferrer" target="_blank" href={links.site}>
                         real-cak3d.github.io
+                    </a>
+                </p>
+                <p>
+                    <b>Builds: </b>
+                    <a rel="noreferrer" target="_blank" href={links.hub}>
+                        cak3dcreations.vercel.app
                     </a>
                 </p>
             </div>

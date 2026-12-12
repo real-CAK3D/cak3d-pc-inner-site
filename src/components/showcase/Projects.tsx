@@ -73,7 +73,8 @@ const Projects: React.FC<ProjectsProps> = (props) => {
             <p>
                 Most everything I've coded has been bringing communities to life
                 with interactive features: Discord bots, DayZ servers, and apps
-                for the shop and the house. Pick an area below to dig in.
+                for the shop and the house, plus ESP32 firmware, RF gadgets,
+                Raspberry Pi tools and 3D worlds. Pick an area below to dig in.
             </p>
             <br />
             <div style={styles.projectLinksContainer}>
@@ -81,7 +82,7 @@ const Projects: React.FC<ProjectsProps> = (props) => {
                     icon={software}
                     iconStyle={styles.computerIcon}
                     title="Software"
-                    subtitle="BOTS, APPS & SERVERS"
+                    subtitle="BOTS, APPS, FIRMWARE & 3D"
                     route="software"
                 />
                 <ProjectBox

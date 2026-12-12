@@ -142,7 +142,7 @@ const Browser: React.FC<BrowserProps> = (props) => {
                                 )}
                                 {item && item.repo && (
                                     <a className="site-button" style={styles.button} href={item.repo} target="_blank" rel="noreferrer">
-                                        <p>View on GitHub</p>
+                                        <p>{/github\.com/.test(item.repo) ? 'View on GitHub' : 'Project page'}</p>
                                     </a>
                                 )}
                                 {!item && (
