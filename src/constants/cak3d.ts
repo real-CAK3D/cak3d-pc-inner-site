@@ -133,6 +133,8 @@ export const apps: Project[] = [
     p('Field & Everyday', 'TorqueClock', 'Android, Web', 'A phone-first mechanic shift and job timer: clock jobs, tally the day, and keep the shop running on time.'),
     p('Field & Everyday', 'Arachnotes', 'Android, Web', 'Give it any text and an animated spider crawls it keyword by keyword, sorts the keywords into topics, and spins it into a study guide, flashcards, a keyword map and cited notes.', 'https://arachnotes-web.vercel.app'),
     p('Field & Everyday', 'Cell-u-Lure', 'Android', 'See and control any of your linked Android phones from any other: a floating bubble opens a live view of another phone, and you can tap, swipe and type on it.'),
+    p('Field & Everyday', 'AlarmMEing', 'Android', "An Android alarm clock built for every-other-week schedules that stock clock apps can't handle: custody weeks, rotating shifts, A/B school weeks."),
+    p('Field & Everyday', 'CAK3D360', 'Web, Android', "A free, private family locator: live GPS, places with arrive and leave alerts, SOS, chat, and voice and video calls, on phones, tablets and PCs.", 'https://cak3d360.vercel.app'),
     p('Field & Everyday', 'Sullivan Connect App', 'Android, Web', 'Sullivan Connect, grown from a Discord bot into a full app: inventory and employee management for the workplace, on phone or browser.', undefined, true),
     p('Field & Everyday', 'Onstell', 'Windows, macOS, Linux', 'A cross-platform software KVM in early development: make several computers feel like one desk, with the pointer, keyboard and clipboard following whichever screen you are on.', undefined, true),
     p('Field & Everyday', 'CAK3D-Creations Shop', 'Web', 'The CAK3D-Creations storefront: the business side of the workshop, being built into an online shop for CAK3D builds and gear.', 'https://cak3d-creations.vercel.app', true),
@@ -152,6 +154,7 @@ export const apps: Project[] = [
     p('3D & Sim', '3D PC', 'Web', "An explorable 3D computer: boot it up, sit at the desk and poke around the machine. (You're in it.)", 'https://cak3d-pc.vercel.app'),
     p('3D & Sim', 'CAK3Dhole', 'Web, Windows, macOS, Linux', 'Your notes as a galaxy: a black hole sits in the middle, every note orbits it as a star, and light bends around it. Runs on your GPU, fully on your computer.', 'https://cak3dhole.vercel.app'),
     p('3D & Sim', 'theZen', 'Web', "A 3D zen garden for your phone: rake real-feeling sand with your finger, arrange bonsai, stones, bridges and lanterns, and read the day's quotes carved into stone.", 'https://thezen.vercel.app'),
+    p('3D & Sim', 'CAK3D Build', 'Web', "Ideas, built as machines: a gallery of interactive isometric figures you hover, drag and type to work, including my own ESP32 multi-radio handheld. Made with Ryan's Anatomy skill.", 'https://cak3dbuild.vercel.app'),
     p('3D & Sim', 'NeuroLab', 'Web', 'A browser mission-control dashboard for a living clean-room facility simulation: persistent state and live snapshots.'),
 ];
 
